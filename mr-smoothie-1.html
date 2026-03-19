@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Smoothie — Çıralı, Antalya</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf9f4;
+    --warm-white: #fff8f0;
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --orange: #f4845f;
+    --peach: #f9c784;
+    --text: #1a1a1a;
+    --muted: #7a7a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,249,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    animation: slideDown 0.7s ease both;
+  }
+
+  .nav-inner {
+    display: flex; align-items: center; gap: 1.4rem;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 1rem 1.5rem;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-links { display: flex; gap: 1.2rem; list-style: none; flex-shrink: 0; }
+  .nav-links a {
+    text-decoration: none; color: var(--text);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green); color: #fff;
+    padding: 0.5rem 1rem; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+    text-decoration: none; font-size: 0.82rem; font-weight: 500;
+    transition: background 0.25s, transform 0.2s;
+    margin-left: auto;
+  }
+  .nav-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 10rem 6rem 6rem;
+    gap: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%;
+    width: 55vw; height: 55vw; max-width: 700px; max-height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f9c78455 0%, #f4845f22 60%, transparent 80%);
+    animation: pulse 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--green-light);
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.2rem, 6vw, 5.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.15rem; font-weight: 300; color: var(--muted);
+    line-height: 1.75; max-width: 440px;
+    animation: fadeUp 0.8s 0.7s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1.2rem; margin-top: 3rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.9s ease both;
+  }
+
+  .btn-primary {
+    background: var(--green); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 1rem;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(45,106,79,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(45,106,79,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 1rem;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+
+  .hero-blob {
+    width: 420px; height: 420px;
+    background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 40%, #f9c784 100%);
+    border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+    animation: morph 8s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(45,106,79,0.15);
+  }
+
+  .hero-blob::after {
+    content: '🥤';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 7rem;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-badges {
+    position: absolute;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    right: -1rem; top: 50%; transform: translateY(-50%);
+  }
+
+  .badge {
+    background: #fff;
+    border-radius: 16px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem; font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    display: flex; align-items: center; gap: 0.5rem;
+    animation: slideLeft 0.6s ease both;
+    white-space: nowrap;
+  }
+
+  .badge:nth-child(1) { animation-delay: 1s; }
+  .badge:nth-child(2) { animation-delay: 1.2s; }
+  .badge:nth-child(3) { animation-delay: 1.4s; }
+
+  .badge-icon { font-size: 1.1rem; }
+
+  /* ---- MARQUEE ---- */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--green);
+    padding: 0.9rem 0;
+    margin: 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-style: italic;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .marquee-dot { color: var(--peach); font-style: normal; }
+
+  /* ---- MENU SECTION ---- */
+  .section {
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--green-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2rem 1.6rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  }
+
+  .menu-card:hover::before { transform: scaleX(1); }
+
+  .menu-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .menu-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem; font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-card p {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+  }
+
+  /* ---- SMOOTHIE MENU DETAIL ---- */
+  .smoothie-list {
+    background: #fff;
+    border-radius: 28px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .smoothie-list h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; margin-bottom: 1.5rem;
+    color: var(--green);
+  }
+
+  .smoothie-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .smoothie-item {
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: var(--cream);
+    transition: background 0.2s;
+  }
+
+  .smoothie-item:hover { background: #d8f3dc; }
+
+  .smoothie-item strong {
+    display: block; font-size: 0.95rem; margin-bottom: 0.2rem;
+  }
+
+  .smoothie-item span {
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ---- ABOUT ---- */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+    border-radius: 32px;
+    height: 380px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    position: relative; overflow: hidden;
+  }
+
+  .about-visual::after {
+    content: '🌿';
+    position: absolute; bottom: -10px; right: -10px;
+    font-size: 8rem; opacity: 0.3;
+  }
+
+  .stars { color: #f4845f; font-size: 1.3rem; margin-bottom: 1rem; }
+
+  .rating-number {
+    font-family: 'Fraunces', serif;
+    font-size: 4rem; font-weight: 700; color: var(--green);
+    line-height: 1;
+  }
+
+  .rating-label { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+
+  .quote-block {
+    border-left: 3px solid var(--green-light);
+    padding-left: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.95rem; color: var(--muted); line-height: 1.7;
+    font-style: italic;
+  }
+
+  .quote-author {
+    font-style: normal; font-weight: 500; color: var(--text);
+    margin-top: 0.5rem; font-size: 0.85rem;
+  }
+
+  /* ---- LOCATION ---- */
+  .location-section {
+    background: var(--green);
+    color: #fff;
+    border-radius: 32px;
+    margin: 0 4rem 6rem;
+    padding: 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+
+  .location-section .section-label { color: var(--peach); }
+  .location-section .section-title { color: #fff; margin-bottom: 1.5rem; }
+
+  .location-info p {
+    color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 1rem;
+  }
+
+  .location-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+
+  .location-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 1rem 1.4rem;
+    text-decoration: none; color: #fff;
+    transition: background 0.25s, transform 0.2s;
+    font-weight: 500; font-size: 0.95rem;
+  }
+
+  .location-link:hover {
+    background: rgba(255,255,255,0.22);
+    transform: translateX(4px);
+  }
+
+  .location-link-icon { font-size: 1.05rem; }
+
+  .map-placeholder {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    border: 2px dashed rgba(255,255,255,0.2);
+  }
+
+  .map-placeholder span { font-size: 3rem; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center; padding: 3rem 4rem;
+    color: var(--muted); font-size: 0.85rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  footer a { color: var(--green); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slideLeft {
+    from { transform: translateX(30px); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+
+  @keyframes morph {
+    0%,100% { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+    33%      { border-radius: 45% 55% 42% 58% / 58% 42% 58% 42%; }
+    66%      { border-radius: 55% 45% 60% 40% / 40% 60% 40% 60%; }
+  }
+
+  @keyframes float {
+    0%,100% { transform: translate(-50%, -52%); }
+    50%      { transform: translate(-50%, -48%); }
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 0.7; }
+    50%      { transform: scale(1.05); opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 8rem 2rem 4rem; text-align: center; }
+    .hero-sub { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { display: none; }
+    .hero::before { display: none; }
+    .section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .location-section { grid-template-columns: 1fr; margin: 0 2rem 4rem; padding: 2.5rem; }
+    .map-placeholder { display: none; }
+    footer { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+  <div class="nav-logo">Mr. Smoothie 🥤</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <a href="https://www.google.com/maps/place/Mr.+Smoothie/@36.4050559,30.476524499999996,17z/data=!3m1!4b1!4m6!3m5!1s0x14c2353498869f71:0xd65806492124f02b!8m2!3d36.4050559!4d30.4765245!16s%2Fg%2F11f3z1w5y2" class="nav-cta" target="_blank">📍 Get Directions</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">Çıralı, Antalya · Est. with love</span>
+    <h1>Fresh &amp; <em>Fruity</em><br>All Day Long</h1>
+    <p class="hero-sub">Real fruits, real flavors. Smoothies, milkshakes, Maraş ice cream, waffles, pizza, and hot dogs — crafted with care near Çıralı Beach.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See Our Menu</a>
+      <a href="https://www.google.com/maps/place/Mr.+Smoothie/@36.4050559,30.476524499999996,17z/data=!3m1!4b1!4m6!3m5!1s0x14c2353498869f71:0xd65806492124f02b!8m2!3d36.4050559!4d30.4765245!16s%2Fg%2F11f3z1w5y2" class="btn-secondary" target="_blank">Find Us on Maps</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-blob"></div>
+    <div class="hero-badges">
+      <div class="badge"><span class="badge-icon">⭐</span> 4.8 Rating</div>
+      <div class="badge"><span class="badge-icon">🍓</span> Real Fruits Only</div>
+      <div class="badge"><span class="badge-icon">🏖️</span> Near the Beach</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Smoothies <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Ice Cream <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Milkshakes <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Waffles <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Fresh Juices <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Pizza <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Hot Dogs <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Salads <span class="marquee-dot">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Smoothies <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Ice Cream <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Milkshakes <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Waffles <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Fresh Juices <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Pizza <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Hot Dogs <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Salads <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <p class="section-label reveal">What We Serve</p>
+  <h2 class="section-title reveal">A Little Bit of<br>Everything Delicious</h2>
+
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-icon">🥤</span>
+      <h3>Smoothies</h3>
+      <p>Blended fresh to order with real fruits, yoghurt, and natural juices. No additives, ever.</p>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🍦</span>
+      <h3>Ice Cream</h3>
+      <p>Authentic Maraş ice cream — the real deal from Turkey's ice cream capital. A must-try in Çıralı.</p>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🥛</span>
+      <h3>Milkshakes</h3>
+      <p>Thick, creamy milkshakes bursting with natural flavor — straight from the freezer to your glass.</p>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🧇</span>
+      <h3>Waffles</h3>
+      <p>Golden waffles topped with fresh fruit, cream, or chocolate — a perfect beachside treat.</p>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🍕</span>
+      <h3>Pizza</h3>
+      <p>Freshly made personal pizzas with quality toppings for when you need something more filling.</p>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🌭</span>
+      <h3>Hot Dogs</h3>
+      <p>Juicy hot dogs served with fresh toppings — quick, satisfying, and full of flavor.</p>
+    </div>
+  </div>
+
+  <!-- Smoothie flavors -->
+  <div class="smoothie-list reveal">
+    <h3>🍓 Smoothie Flavors</h3>
+    <div class="smoothie-items">
+      <div class="smoothie-item">
+        <strong>Crazy Cherry / Vişneli</strong>
+        <span>Cherry · orange juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Apricot Rise / Kayısılı</strong>
+        <span>Apricot · orange juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Blackberry Edition / Böğürtlenli</strong>
+        <span>Blackberry · apple juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Strawberry Cool / Çilekli</strong>
+        <span>Strawberry · orange juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Mango Madness / Mangolu</strong>
+        <span>Mango · orange juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Pineapple Pleasure / Ananaslı</strong>
+        <span>Pineapple · orange juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Berry Blast / Y. Mersini & Ahududulu</strong>
+        <span>Blueberry · raspberry · apple juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Blueberry Hill / Y. Mersinli</strong>
+        <span>Blueberry · apple juice · yoghurt · banana</span>
+      </div>
+      <div class="smoothie-item">
+        <strong>Peach Passion / Şeftalili</strong>
+        <span>Peach · orange juice · yoghurt · banana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background: var(--warm-white);">
+  <div class="about-grid">
+    <div class="about-visual reveal">🧑‍🍳</div>
+    <div>
+      <p class="section-label reveal">Why People Love Us</p>
+      <h2 class="section-title reveal">Made with Passion,<br>Served with a Smile</h2>
+      <div class="reveal">
+        <div class="stars">★★★★★</div>
+        <div class="rating-number">4.8</div>
+        <div class="rating-label">out of 5 · Google Reviews</div>
+      </div>
+      <div class="quote-block reveal">
+        "Cingiz has delicious smoothies with creative combinations, tasty juices and sandwiches. He cares a lot about quality and charges really fair prices."
+        <div class="quote-author">— CA EK, Local Guide</div>
+      </div>
+      <div class="quote-block reveal" style="margin-top: 1.2rem;">
+        "One of the best ice cream I have had! Must go in Çıralı."
+        <div class="quote-author">— Neha Nakhare, Local Guide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div class="location-section reveal" id="location">
+  <div class="location-info">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Just 50m from<br>Çıralı Beach</h2>
+    <p>We're nestled in Ulupınar, right next to the stunning Çıralı Beach. Come for the smoothies, stay for the view.</p>
+    <p>📍 Ulupınar, Çıralı Sk No:537, 07982 Kemer/Antalya</p>
+    <div class="location-links">
+      <a href="https://www.google.com/maps/place/Mr.+Smoothie/@36.4050559,30.476524499999996,17z/data=!3m1!4b1!4m6!3m5!1s0x14c2353498869f71:0xd65806492124f02b!8m2!3d36.4050559!4d30.4765245!16s%2Fg%2F11f3z1w5y2" class="location-link" target="_blank">
+        <span class="location-link-icon">🗺️</span>
+        Open in Google Maps
+      </a>
+    </div>
+  </div>
+  <div class="map-placeholder">
+    <span>📍</span>
+    Çıralı, Antalya<br>Near the Beach
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Mr. Smoothie · Çıralı, Antalya · Made with 🍓 and sunshine</p>
+  <p style="margin-top:0.5rem;">
+    <a href="https://guns.lol/ik.why" target="_blank">guns.lol</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 4) * 0.08 + 's';
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
